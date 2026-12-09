@@ -1,30 +1,36 @@
-# Student Management System (C++)
-![C++ CI](https://github.com/ngochan18724/oop/actions/workflows/ci.yml/badge.svg)
+# Student Management System (C++17)
 
-A console-based Student Management System written in modern C++ (C++17) demonstrating object-oriented design, encapsulation, and input validation.
+A modular C++17 Student Management System built with **CMake**, featuring role-based access (Admin & Student), CSV persistence with quote/comma escaping, a formatted console UI (`ConsoleUI`), an optional interactive TUI (`FTXUI`), unit tests via **CTest**, and automated **GitHub Actions** CI/CD.
 
 ## Features
-- **Admin Authentication & Management**: Add, view, search, update, and remove student records, with duplicate ID protection.
-- **Student Login**: Students can log in with their ID and password to view their profile.
-- **Input Validation**: Handles invalid numeric inputs safely without infinite loops.
 
-## Build & Run
+* **Role-Based Menus**:
+  * **Admin Dashboard**: Add, list, search, update, and remove (with confirmation) student records, plus manual or automatic saving.
+  * **Student Portal**: Authenticate by Student ID and password to view profile details.
+* **CSV Persistence**: Saves and loads student records (`data/students.csv`) with proper CSV field escaping and parsing.
+* **Console UI (`ConsoleUI`)**: Formatted headers, status messages, dynamic ASCII tables, and major-based student count summaries.
+* **Optional FTXUI TUI**: Interactive terminal UI target (`student_management_tui`) enabled via CMake option (`-DENABLE_TUI=ON`).
+* **Automated Testing & CI**: Unit tests executed via `ctest` and end-to-end flow checks on GitHub Actions.
 
-### Using CMake
-```bash
-cmake -B build -S .
-cmake --build build
-./build/student_management_system
-```
+## Project Structure
 
-### Using g++ directly
-```Bash
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/*.cpp -o student_management_system
-./student_management_system
-```
-
-### Default Demo Admin Credentials
-``` bash
-Username: admin
-Password: admin123
-```
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── ci.yml                  # Build, unit tests (CTest), and E2E check
+├── include/
+│   ├── Admin.h
+│   ├── ConsoleUI.h
+│   ├── Student.h
+│   └── StudentManagementSystem.h
+├── src/
+│   ├── Admin.cpp
+│   ├── ConsoleUI.cpp
+│   ├── main.cpp                    # Console application entry point
+│   ├── Student.cpp
+│   ├── StudentManagementSystem.cpp
+│   └── tui_main.cpp                # Optional FTXUI TUI entry point
+├── tests/
+│   └── test_student_management.cpp # Unit tests (Admin, CRUD, auth, CSV)
+└── CMakeLists.txt
