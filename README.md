@@ -34,3 +34,33 @@ A modular C++17 Student Management System built with **CMake**, featuring role-b
 ├── tests/
 │   └── test_student_management.cpp # Unit tests (Admin, CRUD, auth, CSV)
 └── CMakeLists.txt
+```
+
+## Build & Run
+1. Console Application & Unit Tests
+Bash
+cmake -B build -S .
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/student_management_system
+2. Optional FTXUI TUI Build
+```Bash
+cmake -B build-tui -S . -DENABLE_TUI=ON
+cmake --build build-tui --target student_management_tui
+./build-tui/student_management_tui
+```
+
+## Default Demo Credentials
+```
+Admin: admin / admin123 (change before production use)
+Student: Created by Admin with a numeric ID and password.
+```
+
+## CI / CD
+Every push or pull request to main runs the GitHub Actions pipeline defined in .github/workflows/ci.yml:
+
+1. Configures and builds the project with CMake and g++.
+
+2. Runs unit tests with ctest.
+
+3. Runs a scripted end-to-end session to verify core workflows and CSV output.
