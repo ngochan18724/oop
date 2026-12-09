@@ -1,11 +1,16 @@
 #include "Admin.h"
 #include "Student.h"
 #include "StudentManagementSystem.h"
+#include <filesystem>
 #include <iostream>
 #include <limits>
 #include <string>
 
+namespace fs = std::filesystem;
+
 namespace {
+
+constexpr const char* kDataFile = "data/students.csv";
 
 void clearInputBuffer() {
     std::cin.clear();
@@ -30,6 +35,14 @@ std::string readLine(const std::string& prompt) {
     std::cout << prompt;
     std::getline(std::cin, line);
     return line;
+}
+
+void persistStudents(const StudentManagementSystem& sms) {
+    std::error_code ec;
+    fs::create_directories("data", ec);
+    if (!sms.saveToFile(kDataFile)) {
+        std::cout << "Warning: Could not save student data to " << kDataFile << ".\n";
+    }
 }
 
 void displayMainMenu() {
@@ -61,7 +74,8 @@ void adminMenu(StudentManagementSystem& sms) {
 
                 Student newStudent(id, name, age, major, password);
                 if (sms.addStudent(newStudent)) {
-                    std::cout << "Student added successfully.\n";
+                    persistStudents(sms);
+                    std::cout << "Student added and saved.\n";
                 } else {
                     std::cout << "A student with ID " << id << " already exists.\n";
                 }
@@ -77,7 +91,9 @@ void adminMenu(StudentManagementSystem& sms) {
             }
             case 4: {
                 int id = readInt("Enter Student ID to remove: ");
-                sms.removeStudentById(id);
+                if (sms.removeStudentById(id)) {
+                    persistStudents(sms);
+                }
                 break;
             }
             case 5: {
@@ -91,7 +107,9 @@ void adminMenu(StudentManagementSystem& sms) {
                 std::string major = readLine("Enter new Major: ");
                 std::string password = readLine("Enter new Password: ");
 
-                sms.updateStudent(id, name, age, major, password);
+                if (sms.updateStudent(id, name, age, major, password)) {
+                    persistStudents(sms);
+                }
                 break;
             }
             case 6:
@@ -122,6 +140,12 @@ int main() {
     StudentManagementSystem sms;
     Admin admin("admin", "admin123"); // Demo credentials; replace before production use
 
+    if (fs::exists(kDataFile)) {
+        if (!sms.loadFromFile(kDataFile)) {
+            std::cout << "Warning: Could not load data from " << kDataFile << ".\n";
+        }
+    }
+
     int choice = 0;
     do {
         displayMainMenu();
@@ -144,6 +168,7 @@ int main() {
                 studentMenu(sms);
                 break;
             case 3:
+                persistStudents(sms);
                 std::cout << "Exiting the system.\n";
                 break;
             default:

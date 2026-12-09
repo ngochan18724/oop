@@ -2,6 +2,7 @@
 #define STUDENTMANAGEMENTSYSTEM_H
 
 #include "Student.h"
+#include <cstddef>
 #include <string>
 #include <vector>
 
@@ -23,6 +24,9 @@ public:
                        const std::string& password);
     bool authenticateStudent(int id, const std::string& password) const;
     std::size_t getStudentCount() const;
+
+    bool saveToFile(const std::string& filename) const;
+    bool loadFromFile(const std::string& filename);
 };
 
 #endif
