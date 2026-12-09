@@ -25,3 +25,7 @@ jobs:
 
       - name: Run unit tests
         run: ctest --test-dir build --output-on-failure
+
+      - name: Demo run Student Management System
+        run: |
+          printf "1\nadmin\nadmin123\n1\n101\nNguyen Van A\n20\nElectronics\npass123\n2\n6\n3\n" | ./build/student_management_system
