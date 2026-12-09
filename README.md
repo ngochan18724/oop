@@ -1,5 +1,5 @@
 # Student Management System (C++)
-
+![C++ CI](https://github.com/ngochan18724/oop/actions/workflows/ci.yml/badge.svg)
 A console-based Student Management System written in modern C++ (C++17) demonstrating object-oriented design, encapsulation, and input validation.
 
 ## Features
@@ -27,5 +27,3 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/*.cpp -o student_managemen
 Username: admin
 Password: admin123
 ```
-
-![C++ CI](https://github.com/ngochan18724/oop/actions/workflows/ci.yml/badge.svg)
