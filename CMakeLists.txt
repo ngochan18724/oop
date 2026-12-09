@@ -39,3 +39,24 @@ if(BUILD_TESTING)
     endif()
     add_test(NAME StudentManagementTests COMMAND unit_tests)
 endif()
+
+option(ENABLE_TUI "Build interactive FTXUI terminal UI executable" OFF)
+
+if(ENABLE_TUI)
+    include(FetchContent)
+    FetchContent_Declare(
+        ftxui
+        GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI.git
+        GIT_TAG v7.0.3
+    )
+    FetchContent_MakeAvailable(ftxui)
+
+    add_executable(student_management_tui
+        src/tui_main.cpp
+    )
+    target_link_libraries(student_management_tui PRIVATE
+        sms_core
+        ftxui::ftxui
+    )
+endif()
+
