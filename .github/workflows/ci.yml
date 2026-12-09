@@ -26,8 +26,11 @@ jobs:
       - name: Run unit tests
         run: ctest --test-dir build --output-on-failure
 
-      - name: Demo run Student Management System
+      - name: Full end-to-end interactive test
         run: |
           set -e
-          printf "1\nadmin\nadmin123\n1\n101\nNguyen Van A\n20\nElectronics\npass123\n2\n6\n3\n" | ./build/student_management_system
+          rm -rf data
+          printf "1\nadmin\nadmin123\n1\n101\nNguyen Van A\n20\nElectronics\npass101\n1\n102\nTran Thi B\n21\nRobotics\npass102\n2\n3\n101\n5\n101\nNguyen Van A Pro\n21\nEmbedded Systems\nnewpass101\n4\n102\ny\n7\n2\n101\nnewpass101\n3\n" | ./build/student_management_system
+          echo "--- Saved CSV content ---"
+          cat data/students.csv
           rm -rf data
