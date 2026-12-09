@@ -27,3 +27,5 @@ g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/*.cpp -o student_managemen
 Username: admin
 Password: admin123
 ```
+
+![C++ CI](https://github.com/ngochan18724/oop/actions/workflows/ci.yml/badge.svg)
