@@ -217,4 +217,3 @@ bool StudentManagementSystem::loadFromFile(const std::string& filename) {
     students = std::move(loadedStudents);
     return true;
 }
-const std::vector<Student>& getAllStudents() const { return students; }
