@@ -29,4 +29,6 @@ public:
     bool loadFromFile(const std::string& filename);
 };
 
+const std::vector<Student>& getAllStudents() const { return students; }
+
 #endif
