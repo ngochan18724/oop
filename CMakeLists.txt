@@ -7,6 +7,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(sms_core STATIC
     src/Admin.cpp
+    src/ConsoleUI.cpp
     src/Student.cpp
     src/StudentManagementSystem.cpp
 )
