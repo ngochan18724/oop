@@ -5,17 +5,36 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(student_management_system
-    src/main.cpp
+add_library(sms_core STATIC
     src/Admin.cpp
     src/Student.cpp
     src/StudentManagementSystem.cpp
 )
+target_include_directories(sms_core PUBLIC include)
 
-target_include_directories(student_management_system PRIVATE include)
+add_executable(student_management_system
+    src/main.cpp
+)
+target_link_libraries(student_management_system PRIVATE sms_core)
 
 if(MSVC)
+    target_compile_options(sms_core PRIVATE /W4)
     target_compile_options(student_management_system PRIVATE /W4)
 else()
+    target_compile_options(sms_core PRIVATE -Wall -Wextra -Wpedantic)
     target_compile_options(student_management_system PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(unit_tests
+        tests/test_student_management.cpp
+    )
+    target_link_libraries(unit_tests PRIVATE sms_core)
+    if(MSVC)
+        target_compile_options(unit_tests PRIVATE /W4)
+    else()
+        target_compile_options(unit_tests PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+    add_test(NAME StudentManagementTests COMMAND unit_tests)
 endif()
