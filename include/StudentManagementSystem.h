@@ -27,8 +27,7 @@ public:
 
     bool saveToFile(const std::string& filename) const;
     bool loadFromFile(const std::string& filename);
+    const std::vector<Student>& getAllStudents() const { return students; }
 };
-
-const std::vector<Student>& getAllStudents() const { return students; }
 
 #endif
