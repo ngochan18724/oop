@@ -1,4 +1,5 @@
 # Student Management System (C++17)
+![C++ CI](https://github.com/ngochan18724/oop/actions/workflows/ci.yml/badge.svg)
 
 A modular C++17 Student Management System built with **CMake**, featuring role-based access (Admin & Student), CSV persistence with quote/comma escaping, a formatted console UI (`ConsoleUI`), an optional interactive TUI (`FTXUI`), unit tests via **CTest**, and automated **GitHub Actions** CI/CD.
 
